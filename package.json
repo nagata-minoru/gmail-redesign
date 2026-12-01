@@ -53,5 +53,10 @@
     "deploy": "npm run build:web:gmail && wrangler deploy",
     "deploy:demo": "npm run build:web && wrangler deploy"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.1"
+    }
+  }
 }

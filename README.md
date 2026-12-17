@@ -115,13 +115,13 @@ Web プロトタイプを Cloudflare Workers で公開しています: <https://
 | バックエンド | 現在はなし。通知などが必要になった段階で Ruby で用意する予定（Cloudflare 以外に配置） |
 
 ```sh
-npm install          # 依存パッケージを入れる
-npm run web          # 開発サーバを起動してブラウザで開く
+npm ci               # package-lock.json に従って依存パッケージを入れる
 npm run typecheck    # 型チェック
 npm run lint         # ESLint
 npm test             # テスト（src/ 以下の *.test.ts）
+npm run build:web    # Web 版をビルド
+npm run web          # 開発サーバを起動してブラウザで開く
 npm run test:e2e     # Web 版を書き出して E2E テスト（初回は npx playwright install chromium が必要）
-npm run build:web    # dist/ に静的ファイルを書き出す（クライアント ID なし。E2E 用）
 npm run build:web:gmail  # .env.local のクライアント ID を入れて書き出し、公開前の確認をする
 npm run build:pages  # GitHub Pages 向けに、/gmail-redesign/ 以下で動くよう書き出す
 npm run preview:web  # 公開版を書き出して、wrangler dev で手元に配信する（ヘッダーも同じ）
